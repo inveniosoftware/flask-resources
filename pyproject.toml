@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2020-2024 CERN.
-# SPDX-FileCopyrightText: 2022-2025 Graz University of Technology.
+# SPDX-FileCopyrightText: 2022-2026 Graz University of Technology.
 # SPDX-FileCopyrightText: 2026 TU Wien.
 # SPDX-License-Identifier: MIT
 
@@ -23,7 +23,7 @@ classifiers = [
 ]
 dependencies = [
   "flask>=1.1.4",
-  "marshmallow~=3.0",
+  "marshmallow>=4.0",
   "speaklater>=1.3,<2.0",
 ]
 dynamic = ["version"]
