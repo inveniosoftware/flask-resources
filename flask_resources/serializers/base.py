@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2020-2023 CERN.
 # SPDX-FileCopyrightText: 2020-2021 Northwestern University.
-# SPDX-FileCopyrightText: 2025 Graz University of Technology.
+# SPDX-FileCopyrightText: 2025-2026 Graz University of Technology.
 # SPDX-License-Identifier: MIT
 
 """Serializers required interfaces."""
 
 from abc import ABC, abstractmethod
-from warnings import warn
 
 from marshmallow import Schema, post_dump, pre_dump
 
@@ -47,18 +46,7 @@ class MarshmallowSerializer(BaseSerializer):
         """Initialize the serializer."""
         schema_kwargs = schema_kwargs or {}
         self.format_serializer = format_serializer_cls(**serializer_options)
-
-        if schema_context:
-            self.object_schema = object_schema_cls(
-                context=schema_context, **schema_kwargs
-            )
-            warn(
-                "Relying on context is deprecated, please look for different solutions!",
-                DeprecationWarning,
-            )
-
-        else:
-            self.object_schema = object_schema_cls(**schema_kwargs)
+        self.object_schema = object_schema_cls(**schema_kwargs)
 
         if list_schema_cls:
             if schema_context:

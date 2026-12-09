@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2020-2024 CERN.
 # SPDX-FileCopyrightText: 2020 Northwestern University.
-# SPDX-FileCopyrightText: 2025 Graz University of Technology.
+# SPDX-FileCopyrightText: 2025-2026 Graz University of Technology.
 # SPDX-License-Identifier: MIT
 
 """Test serialization."""
@@ -106,26 +106,6 @@ def test_marshmallow_json_serializer_with_context():
         serializer.serialize_object(test)
         == '{"test": "test", "ui": {"title_l10n": "test"}}'
     )
-    assert (
-        serializer.serialize_object_list(list_test)
-        == '{"hits": {"hits": [{"test": "test1", "ui": {"title_l10n": "test1"}}, {"test": "test2", "ui": {"title_l10n": "test2"}}]}}'
-    )
-
-
-def test_marshmallow_json_serializer_with_context_pytest_warn():
-    serializer = MarshmallowSerializer(
-        format_serializer_cls=JSONSerializer,
-        object_schema_cls=UITestSchema,
-        list_schema_cls=BaseListSchema,
-        schema_context={"object_key": "ui"},
-    )
-    test = {"test": _("test")}
-    list_test = {"hits": {"hits": [{"test": _("test1")}, {"test": _("test2")}]}}
-    with pytest.warns(DeprecationWarning):
-        assert (
-            serializer.serialize_object(test)
-            == '{"test": "test", "ui": {"title_l10n": "test"}}'
-        )
     assert (
         serializer.serialize_object_list(list_test)
         == '{"hits": {"hits": [{"test": "test1", "ui": {"title_l10n": "test1"}}, {"test": "test2", "ui": {"title_l10n": "test2"}}]}}'
