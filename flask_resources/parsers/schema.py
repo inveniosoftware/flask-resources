@@ -1,11 +1,9 @@
 # SPDX-FileCopyrightText: 2020-2024 CERN.
 # SPDX-FileCopyrightText: 2020-2021 Northwestern University.
-# SPDX-FileCopyrightText: 2025 Graz University of Technology.
+# SPDX-FileCopyrightText: 2025-2026 Graz University of Technology.
 # SPDX-License-Identifier: MIT
 
 """Schema that's able to handle loading data from MultiDicts."""
-
-from warnings import warn
 
 from marshmallow import EXCLUDE, Schema, fields, missing, pre_load
 from werkzeug.datastructures import MultiDict
@@ -59,23 +57,7 @@ class BaseListSchema(Schema):
 
     def get_hits(self, obj_list):
         """Apply hits transformation."""
-        if self.object_schema_cls:
-            object_schema_cls = self.object_schema_cls
-        else:
-            object_schema_cls = self.context["object_schema_cls"]
-            warn(
-                "using context for object_schema_cls is deprecated, use constructor for it.",
-                DeprecationWarning,
-            )
-
-        if len(self.context.keys()) > 0:
-            object_schema = object_schema_cls(context=self.context)
-            warn(
-                "Relying on context is deprecated, please look for different solutions!",
-                DeprecationWarning,
-            )
-        else:
-            object_schema = object_schema_cls()
+        object_schema = self.object_schema_cls()
 
         hits_list = [object_schema.dump(obj) for obj in obj_list["hits"]["hits"]]
         obj_list["hits"]["hits"] = hits_list
@@ -110,17 +92,7 @@ class BaseObjectSchema(Schema):
 
     def dump(self, obj, **kwargs):
         """Overriding marshmallow dump to dump extra key if any."""
-        if self.context and "object_key" in self.context:
-            object_key = self.context.get("object_key", None)
-            if object_key:
-                warn(
-                    "using object_key in context is deprecated, use class object_key instead.",
-                    DeprecationWarning,
-                )
-        else:
-            object_key = self.object_key
-
-        if object_key:
-            obj[object_key] = Schema.dump(self, obj, **kwargs)
+        if self.object_key:
+            obj[self.object_key] = Schema.dump(self, obj, **kwargs)
             return obj
         return Schema.dump(self, obj, **kwargs)
