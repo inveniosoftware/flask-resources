@@ -159,29 +159,29 @@ from .resources import Resource, ResourceConfig, route
 from .responses import ResponseHandler, response_handler
 from .serializers import CSVSerializer, JSONSerializer, MarshmallowSerializer
 
-__version__ = "1.3.1"
+__version__ = "1.3.2"
 
 __all__ = (
-    "__version__",
-    "create_error_handler",
-    "from_conf",
+    "BaseListSchema",
+    "BaseObjectSchema",
+    "CSVSerializer",
     "HTTPJSONException",
     "JSONDeserializer",
     "JSONSerializer",
-    "CSVSerializer",
+    "MarshmallowSerializer",
     "MultiDictSchema",
-    "request_body_parser",
-    "request_parser",
     "RequestBodyParser",
     "RequestParser",
-    "resource_requestctx",
     "Resource",
     "ResourceConfig",
-    "response_handler",
     "ResponseHandler",
+    "__version__",
+    "create_error_handler",
+    "from_conf",
+    "request_body_parser",
+    "request_parser",
+    "resource_requestctx",
+    "response_handler",
     "route",
     "with_content_negotiation",
-    "BaseListSchema",
-    "MarshmallowSerializer",
-    "BaseObjectSchema",
 )
