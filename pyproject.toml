@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2020-2024 CERN.
 # SPDX-FileCopyrightText: 2022-2025 Graz University of Technology.
 # SPDX-FileCopyrightText: 2026 TU Wien.
+# SPDX-FileCopyrightText: 2026 Northwestern University.
 # SPDX-License-Identifier: MIT
 
 [project]
@@ -33,14 +34,8 @@ Repository = "https://github.com/inveniosoftware/flask-resources"
 
 [project.optional-dependencies]
 tests = [
-  "coverage>=5.3,<6",
-  "pytest-black>=0.3.0",
-  "pytest-cov>=2.10.1",
-  "pytest-flask>=1.0.0",
-  "pytest-isort>=1.2.0",
-  "pytest-mock>=1.6.0",
-  "pytest-pydocstyle>=2.2.3",
-  "pytest>=7,<8",
+  "pytest-invenio>=4.1.1",
+  "pytest-black>=0.6.0",
   "sphinx>=4.5.0",
 ]
 
