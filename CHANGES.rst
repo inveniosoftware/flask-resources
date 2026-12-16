@@ -7,6 +7,11 @@
 Changes
 =======
 
+Version v1.3.2 (released 2026-12-16)
+
+- tests: update tests dependencies by relying on pytest-invenio
+- build: bump minimum required Python to 3.11
+
 Version v1.3.1 (released 2026-07-02)
 
 - chore(setup): migrate build backend from setuptools to hatchling
