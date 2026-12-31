@@ -52,13 +52,38 @@ def resource():
         def many(self):
             return [{"id": "many"}], 201
 
+        @response_handler()
+        def item(self):
+            return {"id": "item"}
+
+        @response_handler(many=True)
+        def empty(self):
+            return []
+
+        @response_handler(many=True)
+        def singleton(self):
+            return ([{"id": "single"}],)
+
         def create_url_rules(self):
             return [
+                route("GET", "/item", self.item),
+                route("GET", "/empty", self.empty),
+                route("GET", "/singleton", self.singleton),
                 route("GET", "/one", self.one),
                 route("GET", "/many", self.many),
             ]
 
     return TestResource(TestConfig)
+
+
+@pytest.mark.parametrize(
+    "path, expected",
+    [("/item", {"id": "item"}), ("/empty", []), ("/singleton", [{"id": "single"}])],
+)
+def test_default_status(client, path, expected):
+    res = client.get(path, headers={"accept": "application/json"})
+    assert res.status_code == 200
+    assert res.json == expected
 
 
 def test_one(client):
@@ -71,6 +96,7 @@ def test_one(client):
     assert res.json == {"id": "one"}
 
     res = client.get("/many", headers={"accept": "application/json"})
+    assert res.status_code == 201
     assert res.json == [{"id": "many"}]
 
     res = client.get("/one", headers={"accept": "application/xml"})
