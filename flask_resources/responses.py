@@ -18,11 +18,14 @@ def response_handler(many=False):
     which is responsible for selecting the correct response handler based on
     the content negotiation.
 
+    Return the response body alone for HTTP 200 or a tuple of
+    ``(body, status)`` to specify a different status.
+
     .. code-block:: python
 
         @response_handler()
         def read(self):
-            return obj, 200
+            return obj
 
         @response_handler(many=True)
         def search(self):
@@ -33,6 +36,10 @@ def response_handler(many=False):
         @wraps(f)
         def inner(*args, **kwargs):
             res = f(*args, **kwargs)
+            if not isinstance(res, tuple):
+                res = (res, 200)
+            elif len(res) == 1:
+                res = (res[0], 200)
             return resource_requestctx.response_handler.make_response(*res, many=many)
 
         return inner
